@@ -19,8 +19,24 @@ export class ContactComponent {
     styles: [{featureType: 'poi.business', stylers: [{visibility: 'off'}]}]
   };
 
-  // Label the pin as soon as it exists, without moving focus into the map.
-  showLabel(marker: MapMarker): void {
-    this.infoWindow?.open(marker, false);
+  private _marker?: MapMarker;
+  private _infoWindowReady = false;
+
+  // The marker and the info window initialise asynchronously and in either order;
+  // label the pin once both exist, without moving focus into the map.
+  markerReady(marker: MapMarker): void {
+    this._marker = marker;
+    this.showLabel();
+  }
+
+  infoWindowReady(): void {
+    this._infoWindowReady = true;
+    this.showLabel();
+  }
+
+  showLabel(): void {
+    if (this._marker && this._infoWindowReady) {
+      this.infoWindow?.open(this._marker, false);
+    }
   }
 }
