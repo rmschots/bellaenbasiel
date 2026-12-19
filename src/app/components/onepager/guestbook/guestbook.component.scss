@@ -61,6 +61,10 @@
     color: var(--bnb-cream-soft);
   }
 
+  &.gbmore {
+    border-style: dashed;
+  }
+
   &.on {
     background: rgba(223, 164, 131, 0.16);
     border-color: #DFA483;
@@ -81,6 +85,37 @@
   margin: 0;
   max-width: 760px;
   white-space: pre-line;
+
+  &.long {
+    font-size: clamp(19px, 2vw, 24px);
+    line-height: 1.5;
+  }
+
+  &.clamped {
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    -webkit-line-clamp: 7;
+    line-clamp: 7;
+    overflow: hidden;
+  }
+}
+
+.gbread {
+  background: none;
+  border: none;
+  color: #DFA483;
+  cursor: pointer;
+  font-family: var(--bnb-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin-top: 14px;
+  padding: 4px 0;
+  text-transform: uppercase;
+
+  &:hover {
+    text-decoration: underline;
+  }
 }
 
 .gbmeta {

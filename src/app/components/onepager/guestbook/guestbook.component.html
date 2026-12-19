@@ -3,21 +3,43 @@
     <div class="eyebrow">{{ 'GUESTBOOK.title' | transloco }}</div>
     <h2 class="h2">{{ 'GUESTBOOK.heading' | transloco }}</h2>
     @if (selectedLanguage$ | async; as selectedLanguage) {
-      <div class="gbfilter">
-        @for (languageFilter of languageFilters$ | async; track languageFilter.language) {
-          <button class="gbchip" [class.on]="languageFilter.language === selectedLanguage"
-                  (click)="selectLanguage(languageFilter.language)">
-            {{ (languageFilter.language === allLanguages
-                ? 'GUESTBOOK.filterAll'
-                : 'COMMON.LANGUAGES.' + languageFilter.language) | transloco }}
-            ({{ languageFilter.count }})
+      @if (siteLanguage$ | async; as siteLanguage) {
+        <div class="gbfilter">
+          <button class="gbchip" [class.on]="selectedLanguage === allLanguages"
+                  (click)="selectLanguage(allLanguages)">
+            {{ 'GUESTBOOK.filterAll' | transloco }} ({{ totalCount$ | async }})
           </button>
-        }
-      </div>
+          @for (languageFilter of visibleLanguageFilters$ | async; track languageFilter.language) {
+            <button class="gbchip" [class.on]="languageFilter.language === selectedLanguage"
+                    (click)="selectLanguage(languageFilter.language)">
+              {{ languageName(languageFilter.language, siteLanguage) }} ({{ languageFilter.count }})
+            </button>
+          }
+          @if (hiddenLanguageCount$ | async; as hiddenCount) {
+            <button class="gbchip gbmore" (click)="toggleAllLanguages()"
+                    [attr.aria-expanded]="showAllLanguages$ | async">
+              @if (showAllLanguages$ | async) {
+                {{ 'GUESTBOOK.fewerLanguages' | transloco }}
+              } @else {
+                {{ 'GUESTBOOK.moreLanguages' | transloco }} (+{{ hiddenCount }})
+              }
+            </button>
+          }
+        </div>
+      }
     }
     @if (currentEntry$ | async; as entry) {
       <div class="gbquote">
-        <blockquote class="quote">“{{ entry.comments.trim() }}”</blockquote>
+        @let text = entry.comments.trim();
+        @let clampable = text.length > clampLength;
+        @let expanded = expanded$ | async;
+        <blockquote class="quote" [class.long]="text.length > longLength"
+                    [class.clamped]="clampable && !expanded">“{{ text }}”</blockquote>
+        @if (clampable) {
+          <button class="gbread" (click)="toggleExpanded()" [attr.aria-expanded]="expanded">
+            {{ (expanded ? 'GUESTBOOK.readLess' : 'GUESTBOOK.readMore') | transloco }}
+          </button>
+        }
         <div class="gbmeta">
           <span class="gbstars">{{ stars(entry) }}</span>
           <span class="gbname">{{ entry.reviewer.firstName }}</span>

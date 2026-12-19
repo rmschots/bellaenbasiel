@@ -20,23 +20,6 @@
     },
     "title": "Activités"
   },
-  "COMMON": {
-    "LANGUAGES": {
-      "cs": "Tchèque",
-      "de": "Allemand",
-      "el": "Grec",
-      "en": "Anglais",
-      "es": "Espagnol",
-      "fr": "Français",
-      "it": "Italien",
-      "nl": "Néerlandais",
-      "pl": "Polonais",
-      "pt": "Portugais",
-      "ru": "Russe",
-      "tr": "Turc",
-      "zh": "Chinois"
-    }
-  },
   "CONTACT": {
     "access": {
       "bus": {
@@ -85,7 +68,11 @@
     "SOURCE": {
       "BOOKING": "booking.com",
       "AIRBNB": "airbnb"
-    }
+    },
+    "moreLanguages": "Plus de langues",
+    "fewerLanguages": "Moins de langues",
+    "readMore": "Lire la suite",
+    "readLess": "Réduire"
   },
   "HEADER": {
     "checkAvailability": "Disponibilité",

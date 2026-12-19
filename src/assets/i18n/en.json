@@ -27,23 +27,6 @@
     },
     "loggedInAs": "Logged in as"
   },
-  "COMMON": {
-    "LANGUAGES": {
-      "cs": "Czech",
-      "de": "German",
-      "el": "Greek",
-      "en": "English",
-      "es": "Spanish",
-      "fr": "French",
-      "it": "Italian",
-      "nl": "Dutch",
-      "pl": "Polish",
-      "pt": "Portuguese",
-      "ru": "Russian",
-      "tr": "Turkish",
-      "zh": "Chinese"
-    }
-  },
   "CONTACT": {
     "access": {
       "bus": {
@@ -92,7 +75,11 @@
     "SOURCE": {
       "BOOKING": "booking.com",
       "AIRBNB": "airbnb"
-    }
+    },
+    "moreLanguages": "More languages",
+    "fewerLanguages": "Fewer languages",
+    "readMore": "Read more",
+    "readLess": "Show less"
   },
   "GUESTBOOK_MANAGER": {
     "ADD_REVIEWS": {
