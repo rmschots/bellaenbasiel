@@ -12,7 +12,7 @@ Frontend (run from repo root):
 - `npm start` — dev server at localhost:4200 (uses the `development` configuration)
 - `npm run build` — production build (default configuration) into `dist/bellaenbasiel`
 - `npm run watch` — incremental development build
-- `npm test` — Karma/Jasmine unit tests. Note: the Angular schematics set `skipTests: true`, so almost no `.spec` files exist in practice.
+- No unit-test runner is configured: the Angular schematics set `skipTests: true`, no `.spec` files exist, and the unused Karma/Jasmine setup was removed.
 - `npm run deploy` — production build + `firebase deploy --only hosting` (uses the pinned `firebase-tools` devDependency). Do **not** use `ng deploy`: the `@angular/fire:deploy` builder crashes on load (broken `import.meta.url` shim in its CJS bundle).
 
 Cloud Functions (run from `functions/`):
@@ -66,3 +66,4 @@ Uses **Transloco** (`@jsverse/transloco`) — the README's mention of ngx-transl
 - **Environment files**: `environment.ts` is the production config; dev builds replace it with `environment.development.ts` (configured in `angular.json`). The Firebase web config (apiKey etc.) is intentionally public client config.
 - **Guestbook versioning**: prefer `guestbookV2` / `GuestbookEntry` for new work; the V1 `FirebaseGuestbook` shape (Airbnb-scraped, snake_case fields) is legacy.
 - **lodash-es**: import from `lodash-es` (tree-shakable), not `lodash`.
+- **npm `overrides`** in both `package.json` files pin patched versions of vulnerable transitive dependencies (Dependabot alerts) that Angular CLI / firebase-tools pin exactly. Some are scoped by version (`minimatch@>=7.0.0`, `http-proxy-middleware@3`, `semver@7`) so older majors with incompatible APIs are left alone. Re-check them when upgrading Angular or firebase-tools; drop any the upstream packages have caught up with.
