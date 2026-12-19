@@ -55,7 +55,13 @@
       "copied": "gekopieerd ✓",
       "copy": "kopieer",
       "synced": "Elk uur gesynchroniseerd met booking.com",
-      "title": "Beschikbaarheid"
+      "title": "Beschikbaarheid",
+      "rooms23Note": "Kamers 2 & 3: “Bezet” betekent dat beide kamers bezet zijn.",
+      "request": {
+        "button": "Boeking aanvragen",
+        "subject": "Boekingsaanvraag – Bella & Basiel",
+        "body": "Beste,\n\nIk wil graag boeken:\nKamer: \nAankomstdatum: \nVertrekdatum: \nAantal personen: \nOntbijt (ja/nee): \n\nNaam: \nTelefoon: \n\nMet vriendelijke groeten,\n"
+      }
     },
     "heading": "Vind ons in Sint-Anna",
     "reach": {
@@ -139,7 +145,8 @@
     "heading": "Een blik binnen",
     "showAll": "Toon alle {{count}} foto's",
     "showFewer": "Toon minder foto's",
-    "title": "Foto's"
+    "title": "Foto's",
+    "alt": "Bella & Basiel – foto {{n}} van {{total}}"
   },
   "PICTURE_MANAGER": {
     "ADD_PICTURES": {
@@ -169,15 +176,15 @@
   },
   "ROOM": {
     "booking": {
-      "item1": "<b>Voorschot :</b> &euro;100/kamer te storten op rekeningnr BE14 3631 5869 6383 (Bella en Basiel)",
-      "item2": "<b>Saldo :</b> betalen bij aankomst, cash of met kredietkaart, of voorafgaandelijk met overschrijving",
+      "item1": "<b>Voorschot:</b> &euro;100/kamer te storten op rekeningnr BE14 3631 5869 6383 (Bella en Basiel)",
+      "item2": "<b>Saldo:</b> betalen bij aankomst, cash of met kredietkaart, of voorafgaandelijk met overschrijving",
       "item3": "<b>Annuleren</b> is mogelijk zonder kosten tot 10 dagen voor de aankomstdatum. Wie later annuleert, wordt de eerste nacht en eventueel besteld ontbijt aangerekend. In geval van no-show, zal de totale som van de reservatie aangerekend worden.",
       "title": "Boeken"
     },
     "eyebrow": "Kamers & prijzen",
     "goodToKnow": {
-      "item1": "*Minimum 2 nachten, prijs excl. toeristentaks (€4,5 pppn)",
-      "item2": "<b>Ontbijt</b> €20 pppd · <b>Garage</b> €20 pn · <b>Zetelbed (kamer 2)</b> €27 pppn",
+      "item1": "*Minimum 2 nachten, prijs excl. toeristentaks (€4,50 per persoon per nacht)",
+      "item2": "<b>Ontbijt</b> €20 per persoon per dag · <b>Garage</b> €20 per nacht · <b>Zetelbed (kamer 2)</b> €27 per persoon per nacht",
       "item3": "Gratis kinderbed en kinderstoel · geen huisdieren (we hebben zelf een brave hond) · roken kan enkel in de tuin",
       "item4": "<b>Kortingen:</b> 3 kamers −10% · 7 nachten −10% (niet cumuleerbaar)",
       "title": "Goed om te weten"
@@ -205,7 +212,7 @@
         "image2": "Badkamer",
         "image3": "Ontbijt",
         "text": "Ruime gastenkamer met comfortabel boxspringbed (1,80 m) op de tweede verdieping. Moderne badkamer met inloopdouche, haardroger en gratis wifi.",
-        "title": "Gezellige, rustige 2-persoonskamer"
+        "title": "Rustige zolderkamer voor 2"
       }
     },
     "rooms23": "Kamers 2 & 3",
@@ -217,7 +224,8 @@
       "tv": "TV",
       "wifi": "WiFi"
     },
-    "title": "Kamers"
+    "title": "Kamers",
+    "photoOf": "Foto {{n}} van {{total}}"
   },
   "WELCOME": {
     "heading": "Logeer bij locals,<br>leef als een local",

@@ -21,7 +21,7 @@
           }
         </div>
       }
-      <a class="btn btn-solid navcta" href="#room" (click)="scrollTo('room', $event)">
+      <a class="btn btn-solid navcta" href="#availability" (click)="scrollTo('availability', $event)">
         {{ 'NAV.bookDirect' | transloco }}
       </a>
       <button class="burger" (click)="toggleMenu()" aria-label="menu">
@@ -49,3 +49,10 @@
     }
   </div>
 </nav>
+<!-- While the bar is scrolled away, keep "Book direct" reachable. Outside <nav>: its transform and
+     backdrop-filter would make this fixed button scroll with the bar. -->
+<a class="btn btn-solid fabbook" [class.show]="(hidden$ | async) && !menuOpen" href="#availability"
+   (click)="scrollTo('availability', $event)" [attr.tabindex]="(hidden$ | async) ? null : -1"
+   [attr.aria-hidden]="(hidden$ | async) ? null : 'true'">
+  {{ 'NAV.bookDirect' | transloco }}
+</a>

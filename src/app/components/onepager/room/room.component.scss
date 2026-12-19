@@ -280,11 +280,35 @@
 }
 
 .lgsw-free {
-  background: #F1F3EC;
+  background: #E3EDDA;
+  box-shadow: inset 0 0 0 1px #B9CDAA;
 }
 
 .lgsw-booked {
   background: #EFDDD3;
+  box-shadow: inset 0 0 0 1px #D9B9A8;
+}
+
+// Explains what a booked day means for the shared "Rooms 2 & 3" calendar.
+.calnote {
+  color: var(--bnb-ink-faint);
+  flex-basis: 100%;
+  font-size: 12px;
+}
+
+.roomcheck {
+  align-self: flex-start;
+  color: var(--bnb-brick);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-top: auto; // line the links up at the bottom of each card
+  text-transform: uppercase;
+}
+
+.requestbtn {
+  font-size: 12px;
+  padding: 12px 18px;
 }
 
 .syncnote {

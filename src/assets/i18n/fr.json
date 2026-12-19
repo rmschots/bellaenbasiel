@@ -48,7 +48,13 @@
       "copied": "copié ✓",
       "copy": "copier",
       "synced": "Synchronisé toutes les heures avec booking.com",
-      "title": "Disponibilité"
+      "title": "Disponibilité",
+      "rooms23Note": "Chambres 2 & 3 : « Réservé » signifie que les deux chambres sont occupées.",
+      "request": {
+        "button": "Demander une réservation",
+        "subject": "Demande de réservation – Bella & Basiel",
+        "body": "Bonjour,\n\nJe souhaite réserver :\nChambre : \nDate d’arrivée : \nDate de départ : \nNombre de personnes : \nPetit-déjeuner (oui/non) : \n\nNom : \nTéléphone : \n\nCordialement,\n"
+      }
     },
     "heading": "Retrouvez-nous à Sainte-Anne",
     "reach": {
@@ -95,7 +101,8 @@
     "heading": "Un regard à l'intérieur",
     "showAll": "Voir les {{count}} photos",
     "showFewer": "Voir moins de photos",
-    "title": "Photos"
+    "title": "Photos",
+    "alt": "Bella & Basiel – photo {{n}} sur {{total}}"
   },
   "ROOM": {
     "booking": {
@@ -106,8 +113,8 @@
     },
     "eyebrow": "Chambres & tarifs",
     "goodToKnow": {
-      "item1": "*Minimum 2 nuits, prix hors taxe de séjour (€4,5 pppn)",
-      "item2": "<b>Petit-déjeuner</b> €20 pppj · <b>Garage</b> €20 pn · <b>Canapé-lit (chambre 2)</b> €27 pppn",
+      "item1": "*Minimum 2 nuits, prix hors taxe de séjour (€4,50 par personne et par nuit)",
+      "item2": "<b>Petit-déjeuner</b> €20 par personne et par jour · <b>Garage</b> €20 par nuit · <b>Canapé-lit (chambre 2)</b> €27 par personne et par nuit",
       "item3": "Lit d'enfant et chaise haute gratuits · pas d'animaux (nous avons notre propre joli chien) · fumer uniquement au jardin",
       "item4": "<b>Réductions :</b> 3 chambres −10% · 7 nuits −10% (non cumulables)",
       "title": "Bon à savoir"
@@ -135,7 +142,7 @@
         "image2": "Salle de bains",
         "image3": "Petit-déjeuner",
         "text": "Chambre d'hôtes spacieuse avec lit boxspring confortable (1,80 m) au deuxième étage. Salle de bains moderne avec douche à l'italienne, sèche-cheveux et wifi gratuit.",
-        "title": "Chambre double agréable et calme"
+        "title": "Chambre mansardée calme pour 2"
       }
     },
     "rooms23": "Chambres 2 & 3",
@@ -147,7 +154,8 @@
       "tv": "TV",
       "wifi": "WiFi"
     },
-    "title": "Chambres"
+    "title": "Chambres",
+    "photoOf": "Photo {{n}} sur {{total}}"
   },
   "WELCOME": {
     "heading": "Séjournez chez des locaux,<br>vivez comme eux",

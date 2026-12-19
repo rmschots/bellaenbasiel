@@ -18,7 +18,7 @@
             <div class="dots">
               @for (image of room.images; track image.src; let i = $index) {
                 <button class="dot" [class.on]="i === photoIndex[room.id]" (click)="pickPhoto(room.id, i)"
-                        aria-label="photo"></button>
+                        [attr.aria-label]="'ROOM.photoOf' | transloco:{n: i + 1, total: room.images.length}"></button>
               }
             </div>
           </div>
@@ -37,12 +37,15 @@
                 <span class="tag">{{ tag.key | transloco:tag.params }}</span>
               }
             </div>
+            <a class="roomcheck" href="#availability" (click)="scrollToAvailability($event)">
+              {{ 'HEADER.checkAvailability' | transloco }} →
+            </a>
           </div>
         </div>
       }
     </div>
 
-    <div class="availcard">
+    <div class="availcard" id="availability">
       <div class="availhead">
         <h3 class="finetitle">{{ 'CONTACT.availability.title' | transloco }}</h3>
         <div class="calnav">
@@ -68,6 +71,7 @@
           <span><span class="lgsw lgsw-free"></span>{{ 'CONTACT.availability.available' | transloco }}</span>
           <span><span class="lgsw lgsw-booked"></span>{{ 'CONTACT.availability.booked' | transloco }}</span>
           <span class="syncnote"><span class="pulse"></span>{{ 'CONTACT.availability.synced' | transloco }}</span>
+          <span class="calnote">{{ 'CONTACT.availability.rooms23Note' | transloco }}</span>
         </div>
         <div class="availfoot">
           <span class="bookvia">{{ 'CONTACT.availability.bookDirect' | transloco }}</span>
@@ -78,6 +82,11 @@
           <a class="copychip" href="tel:+32472643527">
             <span>+32 472 643 527</span>
             <span class="copyhint">{{ 'CONTACT.availability.call' | transloco }}</span>
+          </a>
+          <a class="btn btn-solid requestbtn"
+             [href]="bookingRequestHref(('CONTACT.availability.request.subject' | transloco),
+                                        ('CONTACT.availability.request.body' | transloco))">
+            {{ 'CONTACT.availability.request.button' | transloco }}
           </a>
         </div>
       </div>

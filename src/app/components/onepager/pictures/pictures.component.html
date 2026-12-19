@@ -7,7 +7,7 @@
         @for (picture of pictures; track picture.medium.url; let i = $index) {
           <div class="gph {{ spanClass(i) }}" [class.ghide]="!expanded && i >= collapsedCount"
                (click)="openLightbox(i)">
-            <img appFadeIn loading="lazy" [src]="picture.medium.url" [alt]="'picture ' + (i + 1)">
+            <img appFadeIn loading="lazy" [src]="picture.medium.url" [alt]="'PICTURES.alt' | transloco:{n: i + 1, total: pictures.length}">
           </div>
         }
       </div>
@@ -26,7 +26,7 @@
     <div class="lb" (click)="closeLightbox()">
       <div class="lbimg"
            [style.background-image]="'url(' + picture.large.url + '), url(' + picture.medium.url + ')'"
-           role="img" [attr.aria-label]="'picture ' + (lightboxIndex + 1)"
+           role="img" [attr.aria-label]="'PICTURES.alt' | transloco:{n: lightboxIndex + 1, total: pictures.length}"
            (click)="stopPropagation($event)"></div>
       <button class="lbbtn lbprev" (click)="previousPicture($event)" aria-label="previous">←</button>
       <button class="lbbtn lbnext" (click)="nextPicture($event)" aria-label="next">→</button>

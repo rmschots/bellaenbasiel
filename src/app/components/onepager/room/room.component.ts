@@ -5,6 +5,7 @@ import { BehaviorSubject, combineLatest, distinctUntilChanged, filter, map, Obse
 import { FirebaseCalendar } from '../../../shared/models/firebase-data';
 import { RoomConfig } from '../../../shared/models/room-config';
 import { TranslationService } from '../../../shared/services/translation.service';
+import { SectionService } from '../../../shared/services/section.service';
 import { isEqual } from 'lodash-es';
 
 export const BOOKING_EMAIL = 'bellaenbasiel@telenet.be';
@@ -49,7 +50,8 @@ export class RoomComponent {
         {key: 'ROOM.tags.persons', params: {amount: '2–3'}},
         {key: 'ROOM.tags.wifi'},
         {key: 'ROOM.tags.tv'},
-        {key: 'ROOM.tags.sofaBed'}
+        {key: 'ROOM.tags.sofaBed'},
+        {key: 'ROOM.tags.breakfastOptional'}
       ]
     },
     {
@@ -79,6 +81,7 @@ export class RoomComponent {
 
   constructor(private _firebaseService: FirebaseService,
               private _translationService: TranslationService,
+              private _sectionService: SectionService,
               private _cd: ChangeDetectorRef) {
     this._firebaseService.calendarData$.pipe(untilDestroyed(this),
       filter(value => !!value),
@@ -130,6 +133,16 @@ export class RoomComponent {
 
   nextMonth(): void {
     this._monthOffset$.next(Math.min(this.maxMonthOffset, this._monthOffset$.getValue() + 1));
+  }
+
+  scrollToAvailability(event: Event): void {
+    event.preventDefault();
+    this._sectionService.scrollTo('availability');
+  }
+
+  // Opens the visitor's mail client with a booking request template in the site language.
+  bookingRequestHref(subject: string, body: string): string {
+    return `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
   copyEmail(): void {

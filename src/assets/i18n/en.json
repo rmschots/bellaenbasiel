@@ -55,7 +55,13 @@
       "copied": "copied ✓",
       "copy": "copy",
       "synced": "Synced hourly from booking.com",
-      "title": "Availability"
+      "title": "Availability",
+      "rooms23Note": "Rooms 2 & 3: “Booked” means both rooms are taken.",
+      "request": {
+        "button": "Request a booking",
+        "subject": "Booking request – Bella & Basiel",
+        "body": "Hello,\n\nI would like to book:\nRoom: \nArrival date: \nDeparture date: \nNumber of guests: \nBreakfast (yes/no): \n\nName: \nPhone: \n\nKind regards,\n"
+      }
     },
     "heading": "Find us in Saint Ann",
     "reach": {
@@ -139,7 +145,8 @@
     "heading": "A look inside",
     "showAll": "Show all {{count}} pictures",
     "showFewer": "Show fewer pictures",
-    "title": "Pictures"
+    "title": "Pictures",
+    "alt": "Bella & Basiel – photo {{n}} of {{total}}"
   },
   "PICTURE_MANAGER": {
     "ADD_PICTURES": {
@@ -169,15 +176,15 @@
   },
   "ROOM": {
     "booking": {
-      "item1": "<b>Deposit :</b> &euro;100/room on BE14 3631 5869 6383 (Bella en Basiel)",
-      "item2": "<b>Balance :</b> payment on arrival using cash or credit card, or in advance by bank transfer",
+      "item1": "<b>Deposit:</b> &euro;100/room on BE14 3631 5869 6383 (Bella en Basiel)",
+      "item2": "<b>Balance:</b> payment on arrival using cash or credit card, or in advance by bank transfer",
       "item3": "<b>Cancelling</b> is possible without penalty up to 10 days before the arrival date. For later cancellation, the first night and possibly ordered breakfast is charged. In case of no show, the total sum of the reservation will be charged.",
       "title": "Booking"
     },
     "eyebrow": "Rooms & rates",
     "goodToKnow": {
-      "item1": "*Minimum 2 nights, price excl. tourist tax (€4,5 pppn)",
-      "item2": "<b>Breakfast</b> €20 pppd · <b>Garage</b> €20 pn · <b>Sofa bed (room 2)</b> €27 pppn",
+      "item1": "*Minimum 2 nights; prices exclude tourist tax (€4.50 per person per night)",
+      "item2": "<b>Breakfast</b> €20 per person per day · <b>Garage</b> €20 per night · <b>Sofa bed (room 2)</b> €27 per person per night",
       "item3": "Free cot and high chair · no pets (we have our own pretty dog) · smoking in the garden only",
       "item4": "<b>Discounts:</b> 3 rooms −10% · 7 nights −10% (not cumulative)",
       "title": "Good to know"
@@ -205,7 +212,7 @@
         "image2": "Bathroom",
         "image3": "Breakfast",
         "text": "Spacious guest room with comfortable boxspring bed (1.80 m) on the 2nd floor. Modern bathroom with walk-in shower, hairdryer and free Wi-Fi.",
-        "title": "Cosy and quiet 2 person room"
+        "title": "Quiet attic room for 2"
       }
     },
     "rooms23": "Rooms 2 & 3",
@@ -217,7 +224,8 @@
       "tv": "TV",
       "wifi": "WiFi"
     },
-    "title": "Rooms"
+    "title": "Rooms",
+    "photoOf": "Photo {{n}} of {{total}}"
   },
   "WELCOME": {
     "heading": "Stay with locals,<br>live like one",
