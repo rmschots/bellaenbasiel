@@ -54,7 +54,7 @@
           <google-map [center]="center" [zoom]="zoom" [options]="options" [width]="'100%'" [height]="'100%'">
             <map-marker #marker="mapMarker" [position]="center" title="Bella & Basiel"
                         (markerInitialized)="markerReady(marker)" (mapClick)="showLabel()"></map-marker>
-            <map-info-window (infoWindowInitialized)="infoWindowReady()">
+            <map-info-window #info="mapInfoWindow" (infoWindowInitialized)="infoWindowReady(info)">
               <div class="maplabel">
                 <strong>Bella &amp; Basiel</strong>
                 <span>Rijkepijndersstraat 7</span>
