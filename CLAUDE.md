@@ -60,7 +60,7 @@ Uses **Transloco** (`@jsverse/transloco`) — the README's mention of ngx-transl
 
 ## Conventions & gotchas
 
-- **Named Firestore database**: both frontend (`getFirestore('firestore-eu')`) and functions (`getFirestore('firestore-eu')`) use the named database `firestore-eu`, *not* the default. The frontend no longer provides Firebase Storage or Functions (nothing used them); if re-added, Storage uses the explicit bucket `gs://bellaenbasiel`.
+- **Named Firestore database**: both frontend (`getFirestore('firestore-eu')`) and functions (`getFirestore('firestore-eu')`) use the named database `firestore-eu`, *not* the default. Its security rules are in `firestore.rules` (public read of `data`, no client writes — the functions write via the Admin SDK); deploy them with `npx firebase deploy --only firestore:rules`. If the admin ever needs to write again, restrict writes to the owner's UID, never just `request.auth != null` (anyone can sign in with Google). The frontend no longer provides Firebase Storage or Functions (nothing used them); if re-added, Storage uses the explicit bucket `gs://bellaenbasiel`.
 - **Change detection**: components use `ChangeDetectionStrategy.OnPush` with RxJS observables in templates. Manage subscriptions with `@UntilDestroy()` + `untilDestroyed(this)` (from `@ngneat/until-destroy`), the established pattern here.
 - **Hardcoded content**: room prices and image lists live in code (`RoomComponent.roomConfig1/2/3`), not Firestore. Translation keys for room copy are in the i18n files.
 - **Environment files**: `environment.ts` is the production config; dev builds replace it with `environment.development.ts` (configured in `angular.json`). The Firebase web config (apiKey etc.) is intentionally public client config.

@@ -6,9 +6,8 @@ import {
   FirebaseGuestbookV2,
   FirebasePicture
 } from '../models/firebase-data';
-import { BehaviorSubject, from, map, Observable, ReplaySubject, switchMap, tap } from 'rxjs';
-import { collection, doc, DocumentChange, DocumentData, Firestore, onSnapshot, setDoc } from '@angular/fire/firestore';
-import { cloneDeep } from 'lodash-es';
+import { BehaviorSubject, map, Observable, ReplaySubject, tap } from 'rxjs';
+import { collection, DocumentChange, DocumentData, Firestore, onSnapshot } from '@angular/fire/firestore';
 
 export const pictureComparator = (a: any, b: any) => {
   return a.ordered ? b.ordered ? a.order - b.order : -1 : b.ordered ? 1 : 0;
@@ -72,24 +71,6 @@ export class FirebaseService {
         console.log(data);
         this._galleryData$.next(data);
       });
-  }
-
-  updateFirebaseGuestbook(updatedGuestbook: FirebaseGuestbook): Observable<void> {
-    let guestbookToSave: FirebaseGuestbook;
-    return this._guestbookData$.pipe(switchMap(value => {
-      if (value) {
-        guestbookToSave = cloneDeep(value);
-        guestbookToSave.metadata = updatedGuestbook.metadata;
-        const newReviewIds = updatedGuestbook.reviews.map(review => review.id);
-        guestbookToSave.reviews = guestbookToSave.reviews.filter(oldReview => {
-          return !newReviewIds.includes(oldReview.id);
-        });
-        updatedGuestbook.reviews.forEach(review => guestbookToSave.reviews.push(review));
-      } else {
-        guestbookToSave = updatedGuestbook;
-      }
-      return from(setDoc(doc(this._afs, 'data/guestbook'), guestbookToSave));
-    }));
   }
 
   // createPicture(picture: FirebasePicture): Observable<void> {

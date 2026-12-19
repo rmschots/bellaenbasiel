@@ -26,8 +26,8 @@ export class AdminComponent implements OnInit {
   login() {
     const provider = new GoogleAuthProvider();
     signInWithPopup(this.auth, provider)
-      .then((result) => {
-        console.log('login success', result);
+      .then(() => {
+        console.log('login success');
       }).catch((error) => {
       console.error('login error', error);
     });

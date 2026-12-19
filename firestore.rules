@@ -1,0 +1,18 @@
+rules_version = '2';
+
+// Rules for the named `firestore-eu` database (see firebase.json).
+// The public site and /admin only read the `data` collection. All writes come
+// from the Cloud Functions, which use the Admin SDK and bypass these rules, so
+// clients never need write access.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /data/{document} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}
