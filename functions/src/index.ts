@@ -9,6 +9,9 @@ import {BookingReviewsResponse, GuestbookEntry} from './booking';
 
 functions.setGlobalOptions({
   region: 'europe-west1',
+  // Dedicated runtime identity with only roles/datastore.user, instead of the
+  // default compute service account (which has project-wide Editor).
+  serviceAccount: 'sync-functions@bellaenbasiel.iam.gserviceaccount.com',
 });
 
 initializeApp();

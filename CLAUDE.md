@@ -46,8 +46,10 @@ All site content lives in one Firestore collection named `data`, with one docume
 - `refreshBookingCalendarRoom1` / `refreshBookingCalendarRoom23` — hourly; fetch booking.com iCal exports, parse them with `ical.js` (`parseCalendar` also fills single-day gaps between bookings as unavailable), and write to `data/calendar` / `data/calendar2`.
 - `syncReviews` — daily at midnight; fetches reviews from the booking.com mobile API, maps them to `GuestbookEntry`, and appends new ones to `data/guestbookV2` (dedupes by `source == 'BOOKING'` + `id`).
 
+The functions run as the dedicated `sync-functions@bellaenbasiel.iam.gserviceaccount.com` service account (set in `setGlobalOptions`), which only has `roles/datastore.user`. If a function needs another Google API, grant that SA the specific role rather than falling back to the default compute SA (project Editor).
+
 ### One-pager scroll/navigation
-`OnepagerComponent` composes sections (welcome, room, pictures, activities, guestbook, contact). Each section wraps itself in `<app-section>`; `SectionComponent` reports its scroll offset to `SectionService`, which tracks the currently-visible section for nav highlighting and drives smooth scrolling via `ngx-page-scroll`. The scroll container is set in `AppComponent.ngOnInit`.
+`OnepagerComponent` composes sections (welcome, room, pictures, activities, guestbook, contact). Each section wraps itself in `<app-section>`; `SectionComponent` reports its scroll offset to `SectionService`, which tracks the currently-visible section for nav highlighting and drives smooth scrolling via `ngx-page-scroll-core`. The scroll container is set in `AppComponent.ngOnInit`.
 
 ### i18n
 Uses **Transloco** (`@jsverse/transloco`) — the README's mention of ngx-translate is outdated. Three languages (`en`, `nl`, `fr`) with JSON catalogs in `src/assets/i18n/`. `TranslationService` resolves the active language (localStorage → browser → `en`) and persists it. When editing copy, keep all three locale files in sync.
