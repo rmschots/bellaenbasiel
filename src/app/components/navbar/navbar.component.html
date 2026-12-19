@@ -49,10 +49,11 @@
     }
   </div>
 </nav>
-<!-- While the bar is scrolled away, keep "Book direct" reachable. Outside <nav>: its transform and
-     backdrop-filter would make this fixed button scroll with the bar. -->
-<a class="btn btn-solid fabbook" [class.show]="(hidden$ | async) && !menuOpen" href="#availability"
-   (click)="scrollTo('availability', $event)" [attr.tabindex]="(hidden$ | async) ? null : -1"
-   [attr.aria-hidden]="(hidden$ | async) ? null : 'true'">
+<!-- While the bar is scrolled away, keep "Book direct" reachable (hidden at the contact section).
+     Outside <nav>: its transform and backdrop-filter would make this fixed button scroll with the bar. -->
+@let fabVisible = (showFab$ | async) && !menuOpen;
+<a class="btn btn-solid fabbook" [class.show]="fabVisible" href="#availability"
+   (click)="scrollTo('availability', $event)" [attr.tabindex]="fabVisible ? null : -1"
+   [attr.aria-hidden]="fabVisible ? null : 'true'">
   {{ 'NAV.bookDirect' | transloco }}
 </a>

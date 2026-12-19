@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@
 import { SectionService } from '../../shared/services/section.service';
 import { TranslationService } from '../../shared/services/translation.service';
 import { Language } from '../../shared/models/language';
-import { BehaviorSubject, distinctUntilChanged, map, Observable } from 'rxjs';
+import { BehaviorSubject, combineLatest, distinctUntilChanged, map, Observable } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { NavItem } from '../../shared/models/nav-item';
 import { isEqual } from 'lodash-es';
@@ -21,7 +21,15 @@ export class NavbarComponent implements OnInit {
   menuOpen = false;
 
   private _hidden$ = new BehaviorSubject<boolean>(false);
+  private _contactInView$ = new BehaviorSubject<boolean>(false);
   private _lastScrollTop = 0;
+
+  // Floating "Book direct" while the bar is scrolled away, except once the contact section (with phone
+  // and email) is on screen, where it would only cover the last lines of the page.
+  readonly showFab$: Observable<boolean> = combineLatest([this._hidden$, this._contactInView$]).pipe(
+    map(([hidden, contactInView]) => hidden && !contactInView),
+    distinctUntilChanged()
+  );
 
   constructor(private _sectionService: SectionService,
               private _translationService: TranslationService,
@@ -85,6 +93,8 @@ export class NavbarComponent implements OnInit {
     if (goingDown || goingUp) {
       this._lastScrollTop = scrollTop;
     }
+    const contact = document.getElementById('contact');
+    this._contactInView$.next(!!contact && contact.getBoundingClientRect().top < window.innerHeight);
     if (scrollTop > 180 && goingDown) {
       this._hidden$.next(true);
     } else if (goingUp || scrollTop <= 180) {
