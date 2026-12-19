@@ -3,7 +3,7 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { TranslocoRootModule } from './transloco-root.module';
 import { NgxPageScrollCoreModule } from 'ngx-page-scroll-core';
 import { SharedModule } from './shared/shared.module';
@@ -56,7 +56,7 @@ import localeEnExtra from '@angular/common/locales/extra/en';
     SharedModule
   ],
   providers: [
-    provideHttpClient(withInterceptorsFromDi()),
+    provideHttpClient(withXhr(), withInterceptorsFromDi()),
     provideFirebaseApp(() => initializeApp(environment.firebase)),
     provideFirestore(() => getFirestore('firestore-eu'))
   ],

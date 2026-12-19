@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Angular 21 single-page website for the Bella & Basiel B&B (served at bellaenbasiel.be). It is a public one-pager plus a lazy-loaded `/admin` area, backed by Firebase. Content (calendar availability, guestbook reviews, gallery) is stored in Firestore and synced from booking.com by scheduled Cloud Functions.
+Angular 22 single-page website for the Bella & Basiel B&B (served at bellaenbasiel.be). It is a public one-pager plus a lazy-loaded `/admin` area, backed by Firebase. Content (calendar availability, guestbook reviews, gallery) is stored in Firestore and synced from booking.com by scheduled Cloud Functions.
 
 ## Commands
 
@@ -22,7 +22,7 @@ Cloud Functions (run from `functions/`):
 - `npm run deploy` — `firebase deploy --only functions`
 - `npm run logs` — tail deployed function logs
 
-Functions target Node 22; the frontend toolchain is Angular CLI 21 / TypeScript 5.9. The app is still NgModule-based (not standalone) and uses the `@angular-devkit/build-angular:browser` (webpack) builder. Layout uses `@ngbracket/ngx-layout` (the maintained fork of the deprecated `@angular/flex-layout`), so `fxLayout`/`fxFlex` directives and `MediaObserver` remain available.
+Functions target Node 22; the frontend toolchain is Angular CLI 22 / TypeScript 6.0 (Angular 22 and typescript-eslint both cap TypeScript below 6.1, so TypeScript 7 is not an option yet; ESLint 10 is blocked by `eslint-plugin-import`, which supports ESLint ≤9). The app is still NgModule-based (not standalone) and uses the `@angular-devkit/build-angular:browser` (webpack) builder. Layout uses `@ngbracket/ngx-layout` (the maintained fork of the deprecated `@angular/flex-layout`), so `fxLayout`/`fxFlex` directives and `MediaObserver` remain available.
 
 ## Architecture
 
@@ -68,4 +68,4 @@ Uses **Transloco** (`@jsverse/transloco`) — the README's mention of ngx-transl
 - **Environment files**: `environment.ts` is the production config; dev builds replace it with `environment.development.ts` (configured in `angular.json`). The Firebase web config (apiKey etc.) is intentionally public client config.
 - **Guestbook versioning**: prefer `guestbookV2` / `GuestbookEntry` for new work; the V1 `FirebaseGuestbook` shape (Airbnb-scraped, snake_case fields) is legacy.
 - **lodash-es**: import from `lodash-es` (tree-shakable), not `lodash`.
-- **npm `overrides`** in both `package.json` files pin patched versions of vulnerable transitive dependencies (Dependabot alerts) that Angular CLI / firebase-tools pin exactly. Some are scoped by version (`minimatch@>=7.0.0`, `http-proxy-middleware@3`, `semver@7`) so older majors with incompatible APIs are left alone. `@angular/fire` → `firebase-tools: $firebase-tools` satisfies its optional peer range (`^14 || ^15`) with our firebase-tools 16; it only needs firebase-tools for the unused `ng deploy` builder. Re-check them when upgrading Angular or firebase-tools; drop any the upstream packages have caught up with.
+- **npm `overrides`** in both `package.json` files pin patched versions of vulnerable transitive dependencies (Dependabot alerts) that Angular CLI / firebase-tools pin exactly. Some are scoped by version (`minimatch@>=7.0.0`, `http-proxy-middleware@4`) so older majors with incompatible APIs are left alone. `@angular/fire` → `firebase-tools: $firebase-tools` satisfies its optional peer range (still `^14 || ^15` in @angular/fire 22) with our firebase-tools 16; it only needs firebase-tools for the unused `ng deploy` builder. Re-check them when upgrading Angular or firebase-tools; drop any the upstream packages have caught up with.
