@@ -10,7 +10,6 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/animations": "^21.2.25",
     "@angular/cdk": "^21.2.14",
     "@angular/common": "^21.2.25",
     "@angular/compiler": "^21.2.25",
@@ -25,11 +24,8 @@
     "@jsverse/transloco": "^7.4.0",
     "@ngbracket/ngx-layout": "^21.0.0",
     "@ngneat/until-destroy": "^10.0.0",
-    "angular-calendar": "^0.31.1",
-    "date-fns": "^3.6.0",
     "firebase": "^12.19.0",
     "lodash-es": "^4.17.21",
-    "ngx-page-scroll": "^16.0.0",
     "ngx-page-scroll-core": "^16.0.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
@@ -41,7 +37,6 @@
     "@angular/compiler-cli": "^21.2.25",
     "@types/google.maps": "3.58.1",
     "@types/lodash-es": "^4.17.12",
-    "baseline-browser-mapping": "^2.10.33",
     "firebase-tools": "^16.0.1",
     "typescript": "~5.9.3"
   },
